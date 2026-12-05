@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,booktabs,graphicx,siunitx,url}
+\usepackage{xcolor,caption}
+\definecolor{petroleo}{HTML}{006F68}
+\definecolor{gris}{HTML}{535E60}
+\captionsetup{justification=centering,singlelinecheck=false,font={normalfont,color=gris},labelfont=normalfont,skip=4pt}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\seccion}[1]{\par\medskip{\large\bfseries\color{petroleo}#1}\par}
+\newcommand{\fuente}[1]{\par{\centering\small\color{gris}Fuente: #1.\par}}
+\title{Simulación reproducible y análisis de sensibilidad de una viga bicapa madera--hormigón mediante APDL y PyMAPDL}
+\author{Jeffry Aburto Monja y Juan Tapia Cerrudo}
+\date{5 de diciembre de 2026}
+\input{tabla_mallas.tex}
+\begin{document}
+\noindent\includegraphics[width=3.65cm]{figures/usach.png}\hfill
+{\small Evaluación 3 $\cdot$ Unidad 3 $\cdot$ Producto en parejas}\par
+\vspace{3mm}
+{\LARGE\bfseries Simulación reproducible y análisis de sensibilidad de una viga bicapa madera--hormigón mediante APDL y PyMAPDL\par}
+\smallskip
+Jeffry Aburto Monja y Juan Tapia Cerrudo\par
+{\small Ingeniería Civil en Obras Civiles $\cdot$ Universidad de Santiago de Chile\\
+Herramientas Computacionales para Ingeniería II $\cdot$ Profesor Carlos Felipe Guzmán}\par
+\smallskip
+\textcolor{petroleo}{\textbf{Avance técnico del 5 de diciembre de 2026.}} Se verificaron las entradas y la solución de viga. El entorno de trabajo no detectó un ejecutable MAPDL. La equivalencia de interfaces y la decisión de discretización requieren resultados del motor.
+\seccion{1. Problema y modelo}
+Se busca determinar cuánto cambia la respuesta al refinar la malla y cuánto cambia al variar la carga $q$ y el módulo del hormigón $E_c$. En el primer estudio se fijan las propiedades físicas. En el segundo se conserva una sola malla elegida con evidencia.
+\begin{center}
+\includegraphics[width=.91\linewidth]{figures/esquema.pdf}
+\captionof{figure}{Geometría y contorno del caso base. Esquema sin escala.}
+\fuente{Elaboración con los datos y el contorno de la consigna}
+\end{center}
+Las capas comparten los nodos de $y=300$ mm. Se supone adherencia perfecta, deformación pequeña y elasticidad lineal isótropa efectiva. La madera tiene $E_m=10\,000$ MPa y $\nu_m=0{,}30$, y el hormigón base $E_c=30\,000$ MPa y $\nu_c=0{,}20$. Se omiten peso propio, deslizamiento, conectores, fisuración, plasticidad y pandeo. El modelo describe la respuesta de esta idealización en régimen lineal.
+\seccion{2. De los comandos al modelo automatizado}
+\textbf{Formulación.} \texttt{ET/KEYOPT/R/MP} y los métodos \texttt{et/keyopt/r/mp} definen PLANE182 con deformación mejorada (opción 1 igual a 2), tensión plana con espesor (opción 3 igual a 3) y ancho de 200 mm \cite{plane182}. La conectividad docente asigna un material por cuadrilátero.
+\par\textbf{Apoyos y carga.} \texttt{D/F} y \texttt{d/f} fijan $U_X,U_Y$ en A y solo $U_Y$ en B. En la cara superior, cada nodo interior recibe $-q\Delta x$ y cada extremo recibe la mitad. Su suma es $-40\,000$ N. La presión equivalente es $q/b=0{,}04$ MPa.
+\par\textbf{Recuperación.} Tras \texttt{SET,LAST} en ejes globales, \texttt{*GET/get\_value} recuperan $U_Y$, reacciones y $S_X$. \texttt{ESEL/NSLE} seleccionan cada material y sus nodos. La opción \texttt{ESOL} usa los resultados elementales para recuperar la tensión en el nodo \cite{get}.
+\newpage
+\seccion{3. Referencia independiente de Euler--Bernoulli}
+Se mide $y$ desde la fibra inferior. Para la capa $i$, $A_i=bh_i$, $I_i=bh_i^3/12$ e $y_i$ es la ordenada de su centroide. La resultante axial nula fija el eje neutro. El teorema de ejes paralelos da la rigidez $D$:
+\[
+\bar y=\frac{\sum_i E_i A_i y_i}{\sum_i E_i A_i},\qquad
+D=\sum_i E_i\left[I_i+A_i(y_i-\bar y)^2\right].
+\]
+En el caso base, $A_m=60\,000$ y $A_c=20\,000$ mm$^2$, con centroides a 150 y 350 mm. Se obtiene $\bar y=250$ mm y $D=1{,}700\times10^{13}$ N\,mm$^2$. La integración independiente de $E(y)$ y de $E(y)(y-\bar y)^2$ reproduce ambos valores.
+\[
+R_A=R_B=\frac{qL}{2},\quad M_{\max}=\frac{qL^2}{8},\quad
+|u_c|=\frac{5qL^4}{384D},\quad \sigma_{x,i}=-\frac{E_i M_{\max}(y_i-\bar y)}{D}.
+\]
+El momento central es $25{,}0\times10^6$ N\,mm y cada reacción es $+20\,000$ N. La flecha tiene magnitud $3{,}82966$ mm y sentido descendente. En la sección central, las tensiones son $+1{,}47059$ MPa en la madera y $-4{,}41176$ MPa en el hormigón. El signo positivo representa tracción.
+\seccion{4. Verificación de las entradas y evidencia numérica}
+\begin{center}
+\begin{tabular}{lrrrrrrr}\toprule
+ & & &$U_Y$&$R_A$&$R_B$&$S_{X,m}$&$S_{X,c}$\\
+Malla&Nodos&Elem.&mm&N&N&MPa&MPa\\\midrule
+\filasMallas
+\bottomrule\end{tabular}
+\captionof{table}{Discretizaciones y resultados disponibles en los puntos de consulta.}
+\fuente{Conectividad del proyecto y registro de convergencia. s/d indica ausencia de solución}
+\end{center}
+Las tres mallas conservan los puntos $(2500,0)$, $(2500,150)$ y $(2500,350)$ mm. Los dos materiales comparten 41, 81 y 161 nodos de interfaz, respectivamente. La distribución de fuerzas conserva su momento respecto de A, $-1{,}00\times10^8$ N\,mm.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Comprobación& Criterio & Evidencia del avance\\\midrule
+Carga nodal de entrada & $\sum F_Y=-40\,000$ N & Cumple en M1, M2 y M3\\
+Reacciones del motor & $e_R\leq0{,}1\%$ & Sin solución MAPDL\\
+Refinamiento M2 a M3 & $c_{|u|}\leq2\%$, $c_{S_X}\leq5\%$ & Sin pareja de soluciones\\
+Equivalencia M1 & Cinco diferencias $\leq10^{-4}\%$ & Sin salidas comparables\\
+\bottomrule\end{tabular}
+\captionof{table}{Verificaciones del caso base y estado al cierre del avance.}
+\fuente{Contrato docente, tolerancia de equivalencia propuesta y registros del proyecto}
+\end{center}
+Para cada malla, $e_R=100|R_A+R_B-qL|/|qL|$. Para cada variable, $c_Q=100|Q_f-Q_p|/|Q_f|$. La equivalencia se calcula respecto de APDL. Se adoptó una tolerancia estricta porque ambas interfaces describen el mismo sistema en el mismo motor. Cerca de cero, los límites absolutos son $10^{-8}$ mm, $10^{-4}$ N y $10^{-8}$ MPa, según la variable.
+\IfFileExists{figures/convergencia_MAPDL.pdf}{\begin{center}\includegraphics[width=.85\linewidth]{figures/convergencia_MAPDL.pdf}\captionof{figure}{Cambio de la respuesta al refinar la malla.}\fuente{Resultados PyMAPDL del estudio de convergencia}\end{center}}{}
+\newpage
+\seccion{5. Sensibilidad prevista y decisión de discretización}
+\begin{center}
+\IfFileExists{figures/sensibilidad_MAPDL.pdf}{
+\includegraphics[width=.87\linewidth]{figures/sensibilidad_MAPDL.pdf}
+\captionof{figure}{Sensibilidad de la flecha en la malla seleccionada.}
+\fuente{Resultados PyMAPDL del barrido}
+}{
+\includegraphics[width=.87\linewidth]{figures/sensibilidad_EB.pdf}
+\captionof{figure}{Predicción analítica de flecha para las nueve combinaciones.}
+\fuente{Euler--Bernoulli, calculado en Python con las entradas de \texttt{datos/casos.csv}}
+}
+\end{center}
+A $q=8$ N/mm, elevar $E_c$ de 24 a 36 GPa desplaza el eje neutro de 238,89 a 259,09 mm. La rigidez aumenta 16,86\% y la flecha disminuye de 4,1823 a 3,5789 mm (14,43\%). La tracción en el centro de la madera aumenta de 1,428 a 1,499 MPa y la compresión en el centro del hormigón pasa de $-4{,}283$ a $-4{,}498$ MPa. La menor curvatura coexiste con una variación de la distancia al eje neutro y del módulo de la capa superior.
+\par Para $E_c$ fijo, aumentar $q$ de 6,4 a 9,6 N/mm multiplica por 1,5 la flecha, las tensiones y las reacciones analíticas. Las reacciones están fijadas por el equilibrio y la simetría, por lo que conservan su valor al variar solo $E_c$. Estas tendencias quedan por contrastar con los nueve casos del continuo 2D.
+\par\textbf{Decisión.} \input{decision}El costo geométrico aumenta de 320 a 5120 elementos. La elección requiere comparar el cambio de las tres variables, el equilibrio y el costo. El postproceso registra los cambios y los tiempos de cada caso resuelto.
+\seccion{6. Alcance y contraste con mediciones}
+Euler--Bernoulli supone secciones planas normales a la directriz. El continuo 2D admite deformación por cortante y perturbaciones locales del apoyo puntual. Tras verificar el equilibrio y refinar la malla, comparar perfiles de $U_Y$ y $S_X$ en el tramo central permitiría investigar una discrepancia persistente. Las tensiones singulares junto a los apoyos carecen de representatividad para las consultas del encargo.
+\par La verificación numérica comprueba el cálculo del modelo formulado. El barrido mide la respuesta a cambios físicos dentro de ese modelo. Para validarlo experimentalmente se propone medir la flecha central con un LVDT referido a los apoyos y registrar la carga aplicada. La comparación debe incluir incertidumbre instrumental y posible deslizamiento de la unión. El avance carece de mediciones experimentales.
+\par\textbf{Uso de IA.} ChatGPT Work asistió en implementación, pruebas, postproceso y redacción. Se contrastaron los valores analíticos mediante integración independiente. La revisión de los integrantes y la ejecución en laboratorio siguen abiertas. Detalle en \texttt{USO\_IA.md}.
+\begingroup\small\setlength{\parskip}{0pt}\bibliographystyle{plain}\bibliography{referencias}\endgroup
+\end{document}

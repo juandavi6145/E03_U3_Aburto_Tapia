@@ -1,0 +1,4 @@
+malla,nx,nym,nyc,nelem_geometria,nnodos_geometria,estado,u_c_mm,RAy_N,RBy_N,sx_m_MPa,sx_c_MPa,tiempo_s,cambio_u_c_mm,unidad_cambio_u_c_mm,cambio_RAy_N,unidad_cambio_RAy_N,cambio_RBy_N,unidad_cambio_RBy_N,cambio_sx_m_MPa,unidad_cambio_sx_m_MPa,cambio_sx_c_MPa,unidad_cambio_sx_c_MPa
+M1,40,6,2,320,369,fallo,,,,,,,,,,,,,,,,
+M2,80,12,4,1280,1377,fallo,,,,,,,,,,,,,,,,
+M3,160,24,8,5120,5313,fallo,,,,,,,,,,,,,,,,

@@ -1,0 +1,4 @@
+caso,malla,nx,nym,nyc,q_N_mm,Ec_MPa,estado,error,nelem,nnodos,u_c_mm,RAy_N,RBy_N,sx_m_MPa,sx_c_MPa,log,tiempo_s
+CONV_M1,M1,40,6,2,8.0,30000.0,fallo,LaunchError: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line,,,,,,,,inicio.out,
+CONV_M2,M2,80,12,4,8.0,30000.0,fallo,LaunchError: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line,,,,,,,,inicio.out,
+CONV_M3,M3,160,24,8,8.0,30000.0,fallo,LaunchError: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line,,,,,,,,inicio.out,

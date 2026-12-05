@@ -1,0 +1,59 @@
+caso,prueba,valor,referencia,tolerancia,unidad,cumple,observacion
+CONV_M1,resultante_nodal_entrada,-40000.0,-40000.0,0.0001,N,sí,Fuerzas integradas en Python
+CONV_M2,resultante_nodal_entrada,-40000.0,-40000.0,0.0001,N,sí,Fuerzas integradas en Python
+CONV_M3,resultante_nodal_entrada,-40000.0,-40000.0,0.0001,N,sí,Fuerzas integradas en Python
+CONV_M1,equilibrio_reacciones,,,0.1,%,sin evidencia,LaunchError: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line
+CONV_M2,equilibrio_reacciones,,,0.1,%,sin evidencia,LaunchError: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line
+CONV_M3,equilibrio_reacciones,,,0.1,%,sin evidencia,LaunchError: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line
+P11,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
+P12,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
+P13,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
+P21,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
+P22,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
+P23,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
+P31,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
+P32,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
+P33,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
+M2-M3,convergencia_u_c_mm,,,2.0,%,sin evidencia,Sin pareja válida
+M2-M3,convergencia_sx_m_MPa,,,5.0,%,sin evidencia,Sin pareja válida
+M2-M3,convergencia_sx_c_MPa,,,5.0,%,sin evidencia,Sin pareja válida
+M1,equivalencia_u_c_mm,,,0.0001,%,sin evidencia,Falta al menos una ejecución M1
+M1,equivalencia_RAy_N,,,0.0001,%,sin evidencia,Falta al menos una ejecución M1
+M1,equivalencia_RBy_N,,,0.0001,%,sin evidencia,Falta al menos una ejecución M1
+M1,equivalencia_sx_m_MPa,,,0.0001,%,sin evidencia,Falta al menos una ejecución M1
+M1,equivalencia_sx_c_MPa,,,0.0001,%,sin evidencia,Falta al menos una ejecución M1
+P11,linealidad_u_c_mm,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P11,linealidad_RAy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P11,linealidad_RBy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P11,linealidad_sx_m_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P11,linealidad_sx_c_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P12,linealidad_u_c_mm,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P12,linealidad_RAy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P12,linealidad_RBy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P12,linealidad_sx_m_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P12,linealidad_sx_c_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P13,linealidad_u_c_mm,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P13,linealidad_RAy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P13,linealidad_RBy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P13,linealidad_sx_m_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P13,linealidad_sx_c_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P31,linealidad_u_c_mm,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P31,linealidad_RAy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P31,linealidad_RBy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P31,linealidad_sx_m_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P31,linealidad_sx_c_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P32,linealidad_u_c_mm,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P32,linealidad_RAy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P32,linealidad_RBy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P32,linealidad_sx_m_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P32,linealidad_sx_c_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P33,linealidad_u_c_mm,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P33,linealidad_RAy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P33,linealidad_RBy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P33,linealidad_sx_m_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P33,linealidad_sx_c_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
+P22,repetibilidad_u_c_mm,,,0.0001,%,sin evidencia,Falta repetición válida
+P22,repetibilidad_RAy_N,,,0.0001,%,sin evidencia,Falta repetición válida
+P22,repetibilidad_RBy_N,,,0.0001,%,sin evidencia,Falta repetición válida
+P22,repetibilidad_sx_m_MPa,,,0.0001,%,sin evidencia,Falta repetición válida
+P22,repetibilidad_sx_c_MPa,,,0.0001,%,sin evidencia,Falta repetición válida

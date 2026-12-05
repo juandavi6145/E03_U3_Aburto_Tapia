@@ -1,0 +1,59 @@
+Cached mapdl executable not found
+You are about to enter manually the path of the Ansys MAPDL executable
+
+(ansysxxx, where XXX is the version
+This file is very likely to contained in path ending in 'vXXX/ansys/bin/ansysXXX'.
+
+
+If you experience problems with the input path you can overwrite the configuration
+file by typing:
+>>> from ansys.tools.common.path import save_mapdl_path
+>>> save_mapdl_path('/new/path/to/executable/')
+
+Enter the location of Ansys MAPDL (ansysxxx):ERROR - pymapdl_global -  __init__ - _launch_mapdl_common - Configuration error: Failed to auto-detect MAPDL executable: EOF when reading a line
+Traceback (most recent call last):
+  File "/home/agent/.local/lib/python3.12/site-packages/ansys/mapdl/core/launcher/config.py", line 628, in resolve_exec_file
+    detected_exec = get_mapdl_path(version=version)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.local/lib/python3.12/site-packages/ansys/tools/common/path/path.py", line 1232, in get_mapdl_path
+    return _get_application_path("mapdl", allow_input, version, find)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.local/lib/python3.12/site-packages/ansys/tools/common/path/path.py", line 1204, in _get_application_path
+    exe_loc = _prompt_path(product)
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.local/lib/python3.12/site-packages/ansys/tools/common/path/path.py", line 1013, in _prompt_path
+    exe_loc = input(f"Enter the location of {product_name} ({product_pattern}):")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOFError: EOF when reading a line
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/agent/.local/lib/python3.12/site-packages/ansys/mapdl/core/launcher/__init__.py", line 227, in _launch_mapdl_common
+    config = resolve_launch_config(
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.local/lib/python3.12/site-packages/ansys/mapdl/core/launcher/config.py", line 386, in resolve_launch_config
+    resolved_exec_file = resolve_exec_file(
+                         ^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.local/lib/python3.12/site-packages/ansys/mapdl/core/launcher/config.py", line 633, in resolve_exec_file
+    raise ConfigurationError(f"Failed to auto-detect MAPDL executable: {e}")
+ansys.mapdl.core.launcher.errors.ConfigurationError: Failed to auto-detect MAPDL executable: EOF when reading a line
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/0a8749eeeee8/E03_U3_Aburto_Tapia/src/verificar_instalacion.py", line 8, in <module>
+    with sesion_mapdl(run) as mapdl:
+         ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/0a8749eeeee8/E03_U3_Aburto_Tapia/src/sesion.py", line 17, in sesion_mapdl
+    mapdl = launch_mapdl(**options)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.local/lib/python3.12/site-packages/ansys/mapdl/core/launcher/__init__.py", line 739, in launch_mapdl
+    config, process_info = _launch_mapdl_common(
+                           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.local/lib/python3.12/site-packages/ansys/mapdl/core/launcher/__init__.py", line 266, in _launch_mapdl_common
+    raise LaunchError(f"Invalid launch configuration: {e}") from e
+ansys.mapdl.core.launcher.errors.LaunchError: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line

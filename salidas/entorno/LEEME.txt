@@ -1,0 +1,11 @@
+Ejecuciones de ChatGPT Work, 5 de diciembre de 2026 (Santiago).
+Python 3.12.16; PyMAPDL 0.74.1; NumPy 2.3.5; Matplotlib 3.10.8; pytest 9.2.0.
+Instalación: python -m pip install -r requirements.txt (dependencias instaladas).
+Diagnóstico: python src/verificar_instalacion.py (fallo antes de abrir sesión).
+APDL: python src/ejecutar_apdl_base.py (fallo al localizar el motor).
+Convergencia: python src/estudio.py --fase convergencia (3 filas, fallo de arranque).
+Paramétrico: sin ejecutar, a la espera de la selección de malla.
+Postproceso: python src/postproceso.py (tablas, figura analítica y esquema).
+Pruebas: python -m pytest -q. Se conserva stdout con el aviso del complemento anyio.
+Versiones: python -m pip freeze > requirements-lock.txt (entorno Linux de esta sesión).
+El estado de la licencia no pudo comprobarse: la localización del ejecutable falló antes.

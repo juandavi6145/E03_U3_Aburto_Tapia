@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.rst
+*.db
+*.emat
+*.full
+*.lock
+*.aux
+*.bbl
+*.blg
+*.log.latex
+
+# Auxiliares de compilación y archivos binarios transitorios del motor.
+informe/main.pdf
+informe/main.log
+informe/*.xdv
+*.rdb
+*.esav
+*.r001
+*.mntr
+*.page
+*.dsp
+*.DSP
+*.mode
+*.sim
+*.err.old

@@ -1,0 +1,10 @@
+caso,malla,nx,nym,nyc,q_N_mm,Ec_MPa,estado,error,nelem,nnodos,u_c_mm,RAy_N,RBy_N,sx_m_MPa,sx_c_MPa,log,tiempo_s
+P11,,,,,6.4,24000.0,sin ejecutar,,,,,,,,,,
+P12,,,,,6.4,30000.0,sin ejecutar,,,,,,,,,,
+P13,,,,,6.4,36000.0,sin ejecutar,,,,,,,,,,
+P21,,,,,8.0,24000.0,sin ejecutar,,,,,,,,,,
+P22,,,,,8.0,30000.0,sin ejecutar,,,,,,,,,,
+P23,,,,,8.0,36000.0,sin ejecutar,,,,,,,,,,
+P31,,,,,9.6,24000.0,sin ejecutar,,,,,,,,,,
+P32,,,,,9.6,30000.0,sin ejecutar,,,,,,,,,,
+P33,,,,,9.6,36000.0,sin ejecutar,,,,,,,,,,

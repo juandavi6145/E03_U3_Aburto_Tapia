@@ -1,0 +1,6 @@
+variable,unidad,APDL,PyMAPDL,dif_abs,dif_rel_pct,tolerancia,unidad_tol,cumple
+u_c_mm,mm,,,,,0.0001,%,sin evidencia
+RAy_N,N,,,,,0.0001,%,sin evidencia
+RBy_N,N,,,,,0.0001,%,sin evidencia
+sx_m_MPa,MPa,,,,,0.0001,%,sin evidencia
+sx_c_MPa,MPa,,,,,0.0001,%,sin evidencia
