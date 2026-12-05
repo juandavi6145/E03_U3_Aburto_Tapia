@@ -1,7 +1,11 @@
 {
   "evaluacion": "H03",
-  "integrantes": ["Jeffry Aburto Monja", "Juan Tapia Cerrudo"],
+  "integrantes": [
+    "Jeffry Aburto Monja",
+    "Juan Tapia Cerrudo"
+  ],
   "url_repositorio": "https://github.com/juandavi6145/E03_U3_Aburto_Tapia",
-  "commit": null,
-  "estado": "avance_sin_solver_sin_envio_moodle"
+  "commit": "cb3671f07d8a0d0a1f3106f803c4a47a6a19942b",
+  "estado": "avance_publicado_sin_solver_sin_envio_moodle",
+  "alcance_commit": "Código, registros e informe del avance. La pareja todavía no ha congelado la versión final para Moodle."
 }
