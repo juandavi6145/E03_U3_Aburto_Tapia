@@ -26,7 +26,7 @@ Jeffry Aburto Monja y Juan Tapia Cerrudo\par
 {\small Ingeniería Civil en Obras Civiles $\cdot$ Universidad de Santiago de Chile\\
 Herramientas Computacionales para Ingeniería II $\cdot$ Profesor Carlos Felipe Guzmán}\par
 \smallskip
-\textcolor{petroleo}{\textbf{Avance técnico del 5 de diciembre de 2026.}} Se verificaron las entradas y la solución de viga. El entorno de trabajo no detectó un ejecutable MAPDL. La equivalencia de interfaces y la decisión de discretización requieren resultados del motor.
+El análisis con MAPDL 26.1 compara tres mallas y nueve combinaciones de carga y rigidez. En M1, APDL y PyMAPDL reproducen las cinco respuestas con idénticos valores registrados.
 \seccion{1. Problema y modelo}
 Se busca determinar cuánto cambia la respuesta al refinar la malla y cuánto cambia al variar la carga $q$ y el módulo del hormigón $E_c$. En el primer estudio se fijan las propiedades físicas. En el segundo se conserva una sola malla elegida con evidencia.
 \begin{center}
@@ -60,24 +60,23 @@ Malla&Nodos&Elem.&mm&N&N&MPa&MPa\\\midrule
 \filasMallas
 \bottomrule\end{tabular}
 \captionof{table}{Discretizaciones y resultados disponibles en los puntos de consulta.}
-\fuente{Conectividad del proyecto y registro de convergencia. s/d indica ausencia de solución}
+\fuente{Conectividad del proyecto y registro de convergencia}
 \end{center}
-Las tres mallas conservan los puntos $(2500,0)$, $(2500,150)$ y $(2500,350)$ mm. Los dos materiales comparten 41, 81 y 161 nodos de interfaz, respectivamente. La distribución de fuerzas conserva su momento respecto de A, $-1{,}00\times10^8$ N\,mm.
 \begin{center}
 \begin{tabular}{@{}lll@{}}\toprule
-Comprobación& Criterio & Evidencia del avance\\\midrule
+Comprobación& Criterio & Resultado\\\midrule
 Carga nodal de entrada & $\sum F_Y=-40\,000$ N & Cumple en M1, M2 y M3\\
-Reacciones del motor & $e_R\leq0{,}1\%$ & Sin solución MAPDL\\
-Refinamiento M2 a M3 & $c_{|u|}\leq2\%$, $c_{S_X}\leq5\%$ & Sin pareja de soluciones\\
-Equivalencia M1 & Cinco diferencias $\leq10^{-4}\%$ & Sin salidas comparables\\
+Reacciones del motor & $e_R\leq0{,}1\%$ & $\max e_R<10^{-7}\%$\\
+Refinamiento M2 a M3 & $c_{|u|}\leq2\%$, $c_{S_X}\leq5\%$ & 0,394\%; 0,0268\%; 0,0264\%\\
+Equivalencia M1 & Cinco diferencias $\leq10^{-4}\%$ & Cinco diferencias nulas\\
 \bottomrule\end{tabular}
-\captionof{table}{Verificaciones del caso base y estado al cierre del avance.}
+\captionof{table}{Verificaciones del caso base.}
 \fuente{Contrato docente, tolerancia de equivalencia propuesta y registros del proyecto}
 \end{center}
-Para cada malla, $e_R=100|R_A+R_B-qL|/|qL|$. Para cada variable, $c_Q=100|Q_f-Q_p|/|Q_f|$. La equivalencia se calcula respecto de APDL. Se adoptó una tolerancia estricta porque ambas interfaces describen el mismo sistema en el mismo motor. Cerca de cero, los límites absolutos son $10^{-8}$ mm, $10^{-4}$ N y $10^{-8}$ MPa, según la variable.
-\IfFileExists{figures/convergencia_MAPDL.pdf}{\begin{center}\includegraphics[width=.85\linewidth]{figures/convergencia_MAPDL.pdf}\captionof{figure}{Cambio de la respuesta al refinar la malla.}\fuente{Resultados PyMAPDL del estudio de convergencia}\end{center}}{}
+Se usa $e_R=100|R_A+R_B-qL|/(qL)$ y $c_Q=100|Q_f-Q_p|/|Q_f|$. La tolerancia de equivalencia se refiere a APDL; cerca de cero se aplican límites absolutos de $10^{-8}$ mm, $10^{-4}$ N y $10^{-8}$ MPa.
+\IfFileExists{figures/convergencia_MAPDL.pdf}{\begin{center}\includegraphics[width=.74\linewidth]{figures/convergencia_MAPDL.pdf}\captionof{figure}{Cambio de la respuesta al refinar la malla.}\fuente{Resultados PyMAPDL del estudio de convergencia}\end{center}}{}
 \newpage
-\seccion{5. Sensibilidad prevista y decisión de discretización}
+\seccion{5. Sensibilidad numérica y decisión de discretización}
 \begin{center}
 \IfFileExists{figures/sensibilidad_MAPDL.pdf}{
 \includegraphics[width=.87\linewidth]{figures/sensibilidad_MAPDL.pdf}
@@ -89,12 +88,11 @@ Para cada malla, $e_R=100|R_A+R_B-qL|/|qL|$. Para cada variable, $c_Q=100|Q_f-Q_
 \fuente{Euler--Bernoulli, calculado en Python con las entradas de \texttt{datos/casos.csv}}
 }
 \end{center}
-A $q=8$ N/mm, elevar $E_c$ de 24 a 36 GPa desplaza el eje neutro de 238,89 a 259,09 mm. La rigidez aumenta 16,86\% y la flecha disminuye de 4,1823 a 3,5789 mm (14,43\%). La tracción en el centro de la madera aumenta de 1,428 a 1,499 MPa y la compresión en el centro del hormigón pasa de $-4{,}283$ a $-4{,}498$ MPa. La menor curvatura coexiste con una variación de la distancia al eje neutro y del módulo de la capa superior.
-\par Para $E_c$ fijo, aumentar $q$ de 6,4 a 9,6 N/mm multiplica por 1,5 la flecha, las tensiones y las reacciones analíticas. Las reacciones están fijadas por el equilibrio y la simetría, por lo que conservan su valor al variar solo $E_c$. Estas tendencias quedan por contrastar con los nueve casos del continuo 2D.
-\par\textbf{Decisión.} \input{decision}El costo geométrico aumenta de 320 a 5120 elementos. La elección requiere comparar el cambio de las tres variables, el equilibrio y el costo. El postproceso registra los cambios y los tiempos de cada caso resuelto.
+A $q=8$ N/mm, al elevar $E_c$ de 24 a 36 GPa, la rigidez analítica aumenta 16,86\%. En M1 la flecha baja de 4,284 a 3,680 mm, la tracción en madera sube de 1,421 a 1,492 MPa y la tensión del hormigón pasa de $-4{,}273$ a $-4{,}487$ MPa. Ambas reacciones permanecen en 20 kN. A módulo constante, elevar la carga de 6,4 a 9,6 N/mm multiplica por 1,5 las cinco respuestas dentro de la tolerancia del estudio.
+\par\textbf{Decisión.} \input{decision} Frente a M3, M1 cambia la flecha en 0,84\% y cada tensión en menos de 0,14\%. El tiempo medido fue 0,90 s en M1 y 1,63 s en M3. P22 reproduce las cinco salidas de M1. La flecha de M3 supera la predicción de viga en 3,51\%, aun cuando el último refinamiento solo modifica la flecha en 0,394\%.
 \seccion{6. Alcance y contraste con mediciones}
 Euler--Bernoulli supone secciones planas normales a la directriz. El continuo 2D admite deformación por cortante y perturbaciones locales del apoyo puntual. Tras verificar el equilibrio y refinar la malla, comparar perfiles de $U_Y$ y $S_X$ en el tramo central permitiría investigar una discrepancia persistente. Las tensiones singulares junto a los apoyos carecen de representatividad para las consultas del encargo.
-\par La verificación numérica comprueba el cálculo del modelo formulado. El barrido mide la respuesta a cambios físicos dentro de ese modelo. Para validarlo experimentalmente se propone medir la flecha central con un LVDT referido a los apoyos y registrar la carga aplicada. La comparación debe incluir incertidumbre instrumental y posible deslizamiento de la unión. El avance carece de mediciones experimentales.
-\par\textbf{Uso de IA.} ChatGPT Work asistió en implementación, pruebas, postproceso y redacción. Se contrastaron los valores analíticos mediante integración independiente. La revisión de los integrantes y la ejecución en laboratorio siguen abiertas. Detalle en \texttt{USO\_IA.md}.
+\par La verificación numérica comprueba el cálculo del modelo formulado. El barrido mide la respuesta a cambios físicos dentro de ese modelo. Para validarlo experimentalmente se propone medir la flecha central con un LVDT referido a los apoyos y registrar la carga aplicada. La comparación debe incluir incertidumbre instrumental y posible deslizamiento de la unión. El estudio carece de mediciones experimentales.
+\par\textbf{Uso de IA.} ChatGPT Work asistió en implementación, pruebas, postproceso y redacción. Se contrastaron los valores analíticos mediante integración independiente. El equipo aportó los registros de ejecución local. Detalle en \texttt{USO\_IA.md}.
 \begingroup\small\setlength{\parskip}{0pt}\bibliographystyle{plain}\bibliography{referencias}\endgroup
 \end{document}

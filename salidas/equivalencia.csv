@@ -1,6 +1,6 @@
 variable,unidad,APDL,PyMAPDL,dif_abs,dif_rel_pct,tolerancia,unidad_tol,cumple
-u_c_mm,mm,,,,,0.0001,%,sin evidencia
-RAy_N,N,,,,,0.0001,%,sin evidencia
-RBy_N,N,,,,,0.0001,%,sin evidencia
-sx_m_MPa,MPa,,,,,0.0001,%,sin evidencia
-sx_c_MPa,MPa,,,,,0.0001,%,sin evidencia
+u_c_mm,mm,-3.9308286500471157,-3.9308286500471157,0.0,0.0,0.0001,%,sí
+RAy_N,N,19999.999999212934,19999.999999212934,0.0,0.0,0.0001,%,sí
+RBy_N,N,19999.999999138672,19999.999999138672,0.0,0.0,0.0001,%,sí
+sx_m_MPa,MPa,1.4639357328414917,1.4639357328414917,0.0,0.0,0.0001,%,sí
+sx_c_MPa,MPa,-4.401307106018066,-4.401307106018066,0.0,0.0,0.0001,%,sí

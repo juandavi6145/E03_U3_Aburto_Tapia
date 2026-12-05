@@ -1,8 +1,6 @@
 # Evaluación 3 · Viga bicapa madera–hormigón
 
-**Avance del producto grupal, 5 de diciembre de 2026.** Jeffry Aburto Monja y Juan Tapia Cerrudo. Universidad de Santiago de Chile, Ingeniería Civil en Obras Civiles. Herramientas Computacionales para Ingeniería II, profesor Carlos Felipe Guzmán. Repositorio público autorizado por el usuario.
-
-La referencia Euler–Bernoulli y las tres mallas se evaluaron en Python. El motor MAPDL no se localizó al intentar la instalación, el caso APDL y la convergencia. El paquete PyMAPDL está instalado. La licencia solo se puede comprobar al iniciar el motor. Hay tres filas de convergencia con fallo de arranque y nueve casos planificados sin ejecutar. Véanse **AUDITORIA.md**, **BITACORA.md**, **USO_IA.md** y **salidas/entorno/**. La plantilla de defensa se conserva en su estado original.
+**Resultados verificados el 5 de diciembre de 2026.** Equipo Aburto–Tapia. MAPDL 26.1 y PyMAPDL 0.74.1 en Windows. Tres mallas resueltas, nueve casos M1 y cinco equivalencias exactas. Las carpetas de las 14 h conservan el intento anterior en Linux. El lock corresponde al entorno Windows del cálculo.
 
 ## Organización
 
@@ -58,7 +56,7 @@ if (-not $malla) { throw "Falta evidencia numérica para elegir la discretizaci�
 & $py verificar_entrega.py .
 ```
 
-El lock incluido es la captura real de este entorno Linux. En Windows se instalan las dependencias de requirements.txt y se registra el entorno que realmente resolvió los casos. En un entorno que ya dispone del motor pueden usarse los mismos comandos con `python` en vez de `& $py`. Para un servidor remoto del laboratorio use el procedimiento autorizado por el docente.
+El lock incluido es la captura del entorno Windows del equipo. En Windows se instalan las dependencias de requirements.txt y se registra el entorno que realmente resolvió los casos. En un entorno que ya dispone del motor pueden usarse los mismos comandos con `python` en vez de `& $py`. Para un servidor remoto del laboratorio use el procedimiento autorizado por el docente.
 
 ## Interpretar las salidas
 
@@ -80,7 +78,7 @@ El postproceso toma la última carpeta de cada fase, incluso si falló. No retro
 
 ## Recompilar el informe y congelar la entrega
 
-El postproceso escribe el esquema, la curva analítica, las filas de la tabla y el texto de decisión. Con tres mallas válidas genera `convergencia_MAPDL.pdf`, y con nueve casos válidos genera `sensibilidad_MAPDL.pdf`. Ambas figuras se incorporan condicionalmente a main.tex. **Después de ejecutar ANSYS, actualizar en main.tex el rótulo de avance, la tabla de estado, las comparaciones y la interpretación con los CSV reales**. Revisar visualmente todas las páginas y mantener el máximo de tres.
+El postproceso escribe el esquema, la curva analítica, las filas de la tabla y el texto de decisión. Con tres mallas válidas genera `convergencia_MAPDL.pdf`, y con nueve casos válidos genera `sensibilidad_MAPDL.pdf`. Ambas figuras se incorporan condicionalmente a main.tex. El informe de esta revisión incluye las dos figuras y las comparaciones de los CSV de Windows. Tras nuevas ejecuciones, revisar las cifras y la interpretación antes de recompilar. Revisar visualmente todas las páginas y mantener el máximo de tres.
 
 ```powershell
 Push-Location informe

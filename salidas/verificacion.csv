@@ -2,58 +2,118 @@ caso,prueba,valor,referencia,tolerancia,unidad,cumple,observacion
 CONV_M1,resultante_nodal_entrada,-40000.0,-40000.0,0.0001,N,sí,Fuerzas integradas en Python
 CONV_M2,resultante_nodal_entrada,-40000.0,-40000.0,0.0001,N,sí,Fuerzas integradas en Python
 CONV_M3,resultante_nodal_entrada,-40000.0,-40000.0,0.0001,N,sí,Fuerzas integradas en Python
-CONV_M1,equilibrio_reacciones,,,0.1,%,sin evidencia,LaunchError: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line
-CONV_M2,equilibrio_reacciones,,,0.1,%,sin evidencia,LaunchError: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line
-CONV_M3,equilibrio_reacciones,,,0.1,%,sin evidencia,LaunchError: Invalid launch configuration: Failed to auto-detect MAPDL executable: EOF when reading a line
-P11,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
-P12,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
-P13,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
-P21,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
-P22,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
-P23,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
-P31,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
-P32,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
-P33,equilibrio_reacciones,,,0.1,%,sin evidencia,Sin ejecución
-M2-M3,convergencia_u_c_mm,,,2.0,%,sin evidencia,Sin pareja válida
-M2-M3,convergencia_sx_m_MPa,,,5.0,%,sin evidencia,Sin pareja válida
-M2-M3,convergencia_sx_c_MPa,,,5.0,%,sin evidencia,Sin pareja válida
-M1,equivalencia_u_c_mm,,,0.0001,%,sin evidencia,Falta al menos una ejecución M1
-M1,equivalencia_RAy_N,,,0.0001,%,sin evidencia,Falta al menos una ejecución M1
-M1,equivalencia_RBy_N,,,0.0001,%,sin evidencia,Falta al menos una ejecución M1
-M1,equivalencia_sx_m_MPa,,,0.0001,%,sin evidencia,Falta al menos una ejecución M1
-M1,equivalencia_sx_c_MPa,,,0.0001,%,sin evidencia,Falta al menos una ejecución M1
-P11,linealidad_u_c_mm,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P11,linealidad_RAy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P11,linealidad_RBy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P11,linealidad_sx_m_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P11,linealidad_sx_c_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P12,linealidad_u_c_mm,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P12,linealidad_RAy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P12,linealidad_RBy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P12,linealidad_sx_m_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P12,linealidad_sx_c_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P13,linealidad_u_c_mm,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P13,linealidad_RAy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P13,linealidad_RBy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P13,linealidad_sx_m_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P13,linealidad_sx_c_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P31,linealidad_u_c_mm,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P31,linealidad_RAy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P31,linealidad_RBy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P31,linealidad_sx_m_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P31,linealidad_sx_c_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P32,linealidad_u_c_mm,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P32,linealidad_RAy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P32,linealidad_RBy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P32,linealidad_sx_m_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P32,linealidad_sx_c_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P33,linealidad_u_c_mm,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P33,linealidad_RAy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P33,linealidad_RBy_N,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P33,linealidad_sx_m_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P33,linealidad_sx_c_MPa,,,0.0001,%,sin evidencia,Sin pareja válida a Ec fijo
-P22,repetibilidad_u_c_mm,,,0.0001,%,sin evidencia,Falta repetición válida
-P22,repetibilidad_RAy_N,,,0.0001,%,sin evidencia,Falta repetición válida
-P22,repetibilidad_RBy_N,,,0.0001,%,sin evidencia,Falta repetición válida
-P22,repetibilidad_sx_m_MPa,,,0.0001,%,sin evidencia,Falta repetición válida
-P22,repetibilidad_sx_c_MPa,,,0.0001,%,sin evidencia,Falta repetición válida
+CONV_M1,equilibrio_reacciones,4.12099325330928e-09,0,0.1,%,sí,Diferencia relativa
+CONV_M1,contraste_EB_u_c_mm,-3.9308286500471157,-3.829656862745098,,mm,informativo,Referencia analítica independiente
+CONV_M1,contraste_EB_RAy_N,19999.999999212934,20000.0,,N,informativo,Referencia analítica independiente
+CONV_M1,contraste_EB_RBy_N,19999.999999138672,20000.0,,N,informativo,Referencia analítica independiente
+CONV_M1,contraste_EB_sx_m_MPa,1.4639357328414917,1.4705882352941178,,MPa,informativo,Referencia analítica independiente
+CONV_M1,contraste_EB_sx_c_MPa,-4.401307106018066,-4.411764705882353,,MPa,informativo,Referencia analítica independiente
+CONV_M2,equilibrio_reacciones,1.2841519492212683e-08,0,0.1,%,sí,Diferencia relativa
+CONV_M2,contraste_EB_u_c_mm,-3.9485474471778734,-3.829656862745098,,mm,informativo,Referencia analítica independiente
+CONV_M2,contraste_EB_RAy_N,19999.999997322007,20000.0,,N,informativo,Referencia analítica independiente
+CONV_M2,contraste_EB_RBy_N,19999.99999754138,20000.0,,N,informativo,Referencia analítica independiente
+CONV_M2,contraste_EB_sx_m_MPa,1.4655067920684814,1.4705882352941178,,MPa,informativo,Referencia analítica independiente
+CONV_M2,contraste_EB_sx_c_MPa,-4.405954122543335,-4.411764705882353,,MPa,informativo,Referencia analítica independiente
+CONV_M3,equilibrio_reacciones,6.053127435734495e-08,0,0.1,%,sí,Diferencia relativa
+CONV_M3,contraste_EB_u_c_mm,-3.964161344885897,-3.829656862745098,,mm,informativo,Referencia analítica independiente
+CONV_M3,contraste_EB_RAy_N,19999.999990776952,20000.0,,N,informativo,Referencia analítica independiente
+CONV_M3,contraste_EB_RBy_N,19999.99998501054,20000.0,,N,informativo,Referencia analítica independiente
+CONV_M3,contraste_EB_sx_m_MPa,1.4659000039100647,1.4705882352941178,,MPa,informativo,Referencia analítica independiente
+CONV_M3,contraste_EB_sx_c_MPa,-4.4071173667907715,-4.411764705882353,,MPa,informativo,Referencia analítica independiente
+P11,equilibrio_reacciones,3.2688149076420813e-09,0,0.1,%,sí,Diferencia relativa
+P11,contraste_EB_u_c_mm,-3.4271892327673426,-3.345824411134904,,mm,informativo,Referencia analítica independiente
+P11,contraste_EB_RAy_N,15999.999999526508,16000.0,,N,informativo,Referencia analítica independiente
+P11,contraste_EB_RBy_N,15999.99999942747,16000.0,,N,informativo,Referencia analítica independiente
+P11,contraste_EB_sx_m_MPa,1.1370117664337156,1.1420413990007139,,MPa,informativo,Referencia analítica independiente
+P11,contraste_EB_sx_c_MPa,-3.418412923812866,-3.426124197002141,,MPa,informativo,Referencia analítica independiente
+P12,equilibrio_reacciones,4.121079655305948e-09,0,0.1,%,sí,Diferencia relativa
+P12,contraste_EB_u_c_mm,-3.144662920037694,-3.0637254901960786,,mm,informativo,Referencia analítica independiente
+P12,contraste_EB_RAy_N,15999.99999937049,16000.0,,N,informativo,Referencia analítica independiente
+P12,contraste_EB_RBy_N,15999.999999310763,16000.0,,N,informativo,Referencia analítica independiente
+P12,contraste_EB_sx_m_MPa,1.1711485385894775,1.1764705882352942,,MPa,informativo,Referencia analítica independiente
+P12,contraste_EB_sx_c_MPa,-3.5210456848144527,-3.5294117647058822,,MPa,informativo,Referencia analítica independiente
+P13,equilibrio_reacciones,1.4646502677351237e-09,0,0.1,%,sí,Diferencia relativa
+P13,contraste_EB_u_c_mm,-2.943656347167887,-2.8631517574546055,,mm,informativo,Referencia analítica independiente
+P13,contraste_EB_RAy_N,15999.999999755617,16000.0,,N,informativo,Referencia analítica independiente
+P13,contraste_EB_RBy_N,15999.999999775693,16000.0,,N,informativo,Referencia analítica independiente
+P13,contraste_EB_sx_m_MPa,1.1938392519950867,1.1994002998500746,,MPa,informativo,Referencia analítica independiente
+P13,contraste_EB_sx_c_MPa,-3.5892660617828365,-3.5982008995502257,,MPa,informativo,Referencia analítica independiente
+P21,equilibrio_reacciones,3.2693424145691095e-09,0,0.1,%,sí,Diferencia relativa
+P21,contraste_EB_u_c_mm,-4.283986540959177,-4.18228051391863,,mm,informativo,Referencia analítica independiente
+P21,contraste_EB_RAy_N,19999.999999408035,20000.0,,N,informativo,Referencia analítica independiente
+P21,contraste_EB_RBy_N,19999.999999284224,20000.0,,N,informativo,Referencia analítica independiente
+P21,contraste_EB_sx_m_MPa,1.4212647080421448,1.4275517487508924,,MPa,informativo,Referencia analítica independiente
+P21,contraste_EB_sx_c_MPa,-4.273015975952148,-4.282655246252677,,MPa,informativo,Referencia analítica independiente
+P22,equilibrio_reacciones,4.12099325330928e-09,0,0.1,%,sí,Diferencia relativa
+P22,contraste_EB_u_c_mm,-3.9308286500471157,-3.829656862745098,,mm,informativo,Referencia analítica independiente
+P22,contraste_EB_RAy_N,19999.999999212934,20000.0,,N,informativo,Referencia analítica independiente
+P22,contraste_EB_RBy_N,19999.999999138672,20000.0,,N,informativo,Referencia analítica independiente
+P22,contraste_EB_sx_m_MPa,1.4639357328414917,1.4705882352941178,,MPa,informativo,Referencia analítica independiente
+P22,contraste_EB_sx_c_MPa,-4.401307106018066,-4.411764705882353,,MPa,informativo,Referencia analítica independiente
+P23,equilibrio_reacciones,1.4645411283709109e-09,0,0.1,%,sí,Diferencia relativa
+P23,contraste_EB_u_c_mm,-3.6795704339598596,-3.578939696818257,,mm,informativo,Referencia analítica independiente
+P23,contraste_EB_RAy_N,19999.999999694555,20000.0,,N,informativo,Referencia analítica independiente
+P23,contraste_EB_RBy_N,19999.999999719632,20000.0,,N,informativo,Referencia analítica independiente
+P23,contraste_EB_sx_m_MPa,1.4922990798950195,1.4992503748125932,,MPa,informativo,Referencia analítica independiente
+P23,contraste_EB_sx_c_MPa,-4.486582517623901,-4.497751124437782,,MPa,informativo,Referencia analítica independiente
+P31,equilibrio_reacciones,3.268617850456697e-09,0,0.1,%,sí,Diferencia relativa
+P31,contraste_EB_u_c_mm,-5.140783849151012,-5.0187366167023555,,mm,informativo,Referencia analítica independiente
+P31,contraste_EB_RAy_N,23999.99999928982,24000.0,,N,informativo,Referencia analítica independiente
+P31,contraste_EB_RBy_N,23999.999999141244,24000.0,,N,informativo,Referencia analítica independiente
+P31,contraste_EB_sx_m_MPa,1.7055176496505737,1.7130620985010707,,MPa,informativo,Referencia analítica independiente
+P31,contraste_EB_sx_c_MPa,-5.12761926651001,-5.139186295503213,,MPa,informativo,Referencia analítica independiente
+P32,equilibrio_reacciones,4.120192897971719e-09,0,0.1,%,sí,Diferencia relativa
+P32,contraste_EB_u_c_mm,-4.71699438005654,-4.595588235294118,,mm,informativo,Referencia analítica independiente
+P32,contraste_EB_RAy_N,23999.999999055683,24000.0,,N,informativo,Referencia analítica independiente
+P32,contraste_EB_RBy_N,23999.99999896663,24000.0,,N,informativo,Referencia analítica independiente
+P32,contraste_EB_sx_m_MPa,1.7567228078842163,1.7647058823529411,,MPa,informativo,Referencia analítica independiente
+P32,contraste_EB_sx_c_MPa,-5.281568765640257,-5.294117647058823,,MPa,informativo,Referencia analítica independiente
+P33,equilibrio_reacciones,1.4647109007152419e-09,0,0.1,%,sí,Diferencia relativa
+P33,contraste_EB_u_c_mm,-4.41548452075183,-4.294727636181908,,mm,informativo,Referencia analítica independiente
+P33,contraste_EB_RAy_N,23999.999999633445,24000.0,,N,informativo,Referencia analítica independiente
+P33,contraste_EB_RBy_N,23999.999999663494,24000.0,,N,informativo,Referencia analítica independiente
+P33,contraste_EB_sx_m_MPa,1.7907589077949524,1.7991004497751117,,MPa,informativo,Referencia analítica independiente
+P33,contraste_EB_sx_c_MPa,-5.383898973464966,-5.397301349325338,,MPa,informativo,Referencia analítica independiente
+M2-M3,convergencia_u_c_mm,0.39387644320196047,0,2.0,%,sí,Diferencia relativa
+M2-M3,convergencia_sx_m_MPa,0.026823919812703413,0,5.0,%,sí,Diferencia relativa
+M2-M3,convergencia_sx_c_MPa,0.026394673674951137,0,5.0,%,sí,Diferencia relativa
+M1,equivalencia_u_c_mm,0.0,0,0.0001,%,sí,Diferencia relativa
+M1,equivalencia_RAy_N,0.0,0,0.0001,%,sí,Diferencia relativa
+M1,equivalencia_RBy_N,0.0,0,0.0001,%,sí,Diferencia relativa
+M1,equivalencia_sx_m_MPa,0.0,0,0.0001,%,sí,Diferencia relativa
+M1,equivalencia_sx_c_MPa,0.0,0,0.0001,%,sí,Diferencia relativa
+P11,linealidad_u_c_mm,2.591565155516524e-14,0,0.0001,%,sí,Diferencia relativa
+P11,linealidad_RAy_N,4.888534022174181e-13,0,0.0001,%,sí,Diferencia relativa
+P11,linealidad_RBy_N,5.570655048558552e-13,0,0.0001,%,sí,Diferencia relativa
+P11,linealidad_sx_m_MPa,1.9528786902661822e-14,0,0.0001,%,sí,Diferencia relativa
+P11,linealidad_sx_c_MPa,4.1847242140325675e-06,0,0.0001,%,sí,Diferencia relativa
+P12,linealidad_u_c_mm,4.236599163175871e-14,0,0.0001,%,sí,Diferencia relativa
+P12,linealidad_RAy_N,8.867573342635018e-13,0,0.0001,%,sí,Diferencia relativa
+P12,linealidad_RBy_N,1.0913936421745163e-12,0,0.0001,%,sí,Diferencia relativa
+P12,linealidad_sx_m_MPa,4.071534254800207e-06,0,0.0001,%,sí,Diferencia relativa
+P12,linealidad_sx_c_MPa,1.2612423967269956e-14,0,0.0001,%,sí,Diferencia relativa
+P13,linealidad_u_c_mm,3.0172625977711284e-14,0,0.0001,%,sí,Diferencia relativa
+P13,linealidad_RAy_N,1.7053025658502842e-13,0,0.0001,%,sí,Diferencia relativa
+P13,linealidad_RBy_N,7.958078640624682e-14,0,0.0001,%,sí,Diferencia relativa
+P13,linealidad_sx_m_MPa,9.985371792485977e-07,0,0.0001,%,sí,Diferencia relativa
+P13,linealidad_sx_c_MPa,1.3285088096362748e-06,0,0.0001,%,sí,Diferencia relativa
+P31,linealidad_u_c_mm,0.0,0,0.0001,%,sí,Diferencia relativa
+P31,linealidad_RAy_N,7.427540064698757e-13,0,0.0001,%,sí,Diferencia relativa
+P31,linealidad_RBy_N,7.275957614443824e-13,0,0.0001,%,sí,Diferencia relativa
+P31,linealidad_sx_m_MPa,0.0,0,0.0001,%,sí,Diferencia relativa
+P31,linealidad_sx_c_MPa,1.8598774400065578e-06,0,0.0001,%,sí,Diferencia relativa
+P32,linealidad_u_c_mm,1.8829329614114982e-14,0,0.0001,%,sí,Diferencia relativa
+P32,linealidad_RAy_N,6.8212102635654e-13,0,0.0001,%,sí,Diferencia relativa
+P32,linealidad_RBy_N,9.246529468422986e-13,0,0.0001,%,sí,Diferencia relativa
+P32,linealidad_sx_m_MPa,4.071534248480354e-06,0,0.0001,%,sí,Diferencia relativa
+P32,linealidad_sx_c_MPa,4.514162338259456e-06,0,0.0001,%,sí,Diferencia relativa
+P33,linealidad_u_c_mm,2.011508398514086e-14,0,0.0001,%,sí,Diferencia relativa
+P33,linealidad_RAy_N,9.094947017868183e-14,0,0.0001,%,sí,Diferencia relativa
+P33,linealidad_RBy_N,2.576901655059421e-13,0,0.0001,%,sí,Diferencia relativa
+P33,linealidad_sx_m_MPa,6.656914528323984e-07,0,0.0001,%,sí,Diferencia relativa
+P33,linealidad_sx_c_MPa,8.85672548005985e-07,0,0.0001,%,sí,Diferencia relativa
+P22,repetibilidad_u_c_mm,0.0,0,0.0001,%,sí,Diferencia relativa
+P22,repetibilidad_RAy_N,0.0,0,0.0001,%,sí,Diferencia relativa
+P22,repetibilidad_RBy_N,0.0,0,0.0001,%,sí,Diferencia relativa
+P22,repetibilidad_sx_m_MPa,0.0,0,0.0001,%,sí,Diferencia relativa
+P22,repetibilidad_sx_c_MPa,0.0,0,0.0001,%,sí,Diferencia relativa

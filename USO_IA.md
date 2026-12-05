@@ -1,5 +1,7 @@
 # Declaración de asistencia generativa
 
+El registro inicial describe el avance anterior a ANSYS. El cierre con las corridas reales está al final.
+
 **Herramienta y fecha.** ChatGPT Work (Codex), 5 de diciembre de 2026. El encargo fue desarrollar el producto grupal de una viga bicapa APDL/PyMAPDL desde el material docente. No se elaboraron respuestas individuales. Se conservó la plantilla de defensa original.
 
 | Propósito | Material incorporado | Comprobación, incidencia y decisión |
@@ -10,3 +12,6 @@
 | Preparar la trazabilidad | README, bitácora, versiones y manifiesto | Las verificaciones ejecutadas por el asistente se identifican como tales. No se asignaron horas, revisiones o commits de trabajo intelectual a los integrantes |
 
 **Decisión de uso.** El avance contiene código generado con asistencia y material docente identificado. La aceptación del código y la interpretación final por parte de ambos integrantes, la revisión cruzada y la ejecución con motor autorizado siguen abiertas.
+
+## Cierre numérico del 5 de diciembre
+El usuario ejecutó MAPDL 26.1 en Windows y aportó las corridas APDL, convergencia y barrido. ChatGPT regeneró las tablas y figuras y actualizó el informe. La revisión personal de ambos integrantes y el envío a Moodle requieren constancia del equipo.
