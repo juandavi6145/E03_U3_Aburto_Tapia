@@ -14,11 +14,14 @@ El registro inicial describe el avance anterior a ANSYS. El cierre con las corri
 | Validar el flujo autónomo de Python | Probar cálculos, selección de material, tres apoyos escalares, CSV, fallos y regeneración de figuras con entradas artificiales en una carpeta temporal | salidas/entorno/pytest.txt. Estas pruebas no invocan ANSYS |
 | Publicar el avance | El usuario pidió visibilidad pública. La revisión publicada del producto se identifica en el manifiesto posterior a su congelación | entrega.json y dos commits sucesivos de contenido y manifiesto |
 
-## Distribución propuesta y revisión humana
+## Contribuciones y revisión conjunta
 
-Jeffry puede revisar la sección compuesta, el macro APDL, los apoyos, las fuerzas y las reacciones. Juan puede revisar la construcción PyMAPDL, la automatización, la convergencia y el postproceso. Cada integrante debe revisar la otra implementación. Ambos deberán contrastar evidencia, decidir la malla, cerrar el informe y validar el paquete.
+Juan Tapia Cerrudo ejecutó MAPDL 26.1 en Windows el 5 de diciembre y aportó los registros del caso base APDL, las tres mallas y los nueve casos de sensibilidad. ChatGPT asistió en el postproceso y la redacción. Jeffry Aburto Monja revisó las reacciones de apoyo. Juan confirmó que ambos revisaron el trabajo en conjunto.
 
-La sesión no acredita contribuciones técnicas individuales ni revisión cruzada de los estudiantes. Al completarlas, añadir fecha, autor, archivo o decisión, prueba y hash real. Conservar por separado la revisión del avance y la revisión definitiva que se envíe a Moodle.
+### Conclusión del equipo
 
-## Cierre numérico del 5 de diciembre
-El usuario ejecutó MAPDL 26.1 en Windows y aportó las corridas APDL, convergencia y barrido. ChatGPT regeneró las tablas y figuras y actualizó el informe. La revisión personal de ambos integrantes y el envío a Moodle requieren constancia del equipo.
+En el caso base, la carga uniforme de 8 N/mm sobre 5000 mm equivale a 40 kN hacia abajo. Cada apoyo entrega aproximadamente 20 kN hacia arriba, como se espera por simetría. La suma de las reacciones satisface el equilibrio vertical y el desequilibrio relativo queda por debajo del límite de 0,1 %.
+
+Elegimos M1 para los nueve casos de sensibilidad. Al compararla con M3, tomando M3 como referencia, la flecha central cambia un 0,841 % y cada tensión longitudinal cambia menos de un 0,14 %. Estas diferencias quedan dentro de los criterios del estudio y M1 requiere 320 elementos frente a los 5120 de M3. Así podemos estudiar los cambios de carga y rigidez con una discretización común y un menor costo de cálculo.
+
+Evidencia: salidas/convergencia.csv, salidas/verificacion.csv y salidas/decision_malla.json.
